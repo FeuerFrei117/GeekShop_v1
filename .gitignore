@@ -1,4 +1,7 @@
 venv
 .idea
+__pycache__/
 db.sqlite3
-media/
+
+mainapp/auction/migrations/
+!mainapp/auction/migrations/__init__.py
