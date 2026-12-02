@@ -3,5 +3,5 @@ venv
 __pycache__/
 db.sqlite3
 
-mainapp/auction/migrations/
-!mainapp/auction/migrations/__init__.py
+geekshop/mainapp/migrations/
+!geekshop/mainapp/migrations/__init__.py
