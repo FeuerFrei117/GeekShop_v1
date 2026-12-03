@@ -1,4 +1,6 @@
 venv
 .idea
 db.sqlite3
-media/
+
+geekshop/mainapp/migrations/
+!geekshop/mainapp/migrations/__init__.py
