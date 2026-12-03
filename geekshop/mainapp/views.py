@@ -1,10 +1,6 @@
-import json
-import os
-
 from django.shortcuts import render
 
-
-MODULE_DIR = os.path.dirname(__file__)
+from mainapp.models import ProductCategory, Product
 
 
 def index(request):
@@ -15,13 +11,9 @@ def index(request):
 
 
 def products(request):
-    file_path = os.path.join(MODULE_DIR, 'fixtures/goods.json')
-    with open(file_path, encoding='utf-8') as f:
-        products = json.load(f)
-
     context = {
         'title': 'Geekshop - Каталог',
-        'categories': ['Новинки', 'Одежда', 'Обувь', 'Аксессуары', 'Подарки'],
-        'products': products
+        'categories': ProductCategory.objects.all(),
+        'products': Product.objects.all()
     }
     return render(request, 'mainapp/products.html', context)
