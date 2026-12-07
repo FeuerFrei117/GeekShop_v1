@@ -4,3 +4,6 @@ db.sqlite3
 
 geekshop/mainapp/migrations/
 !geekshop/mainapp/migrations/__init__.py
+
+geekshop/authapp/migrations/
+!geekshop/authapp/migrations/__init__.py
