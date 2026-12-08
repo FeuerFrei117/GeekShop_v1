@@ -2,14 +2,21 @@
 
 {% block content %}
     <div class="col-lg-5">
-        {% if form.errors %}
-            <div class="alert alert-danger alert-dismissible fade show" role="alert"
+        {% if form.errors or messages %}
+            <div class="alert {% if messages %}alert-success{% else %}alert-danger{% endif %} alert-dismissible fade show"
+                 role="alert"
                  style="margin-top: 50px;">
-                {% for field_errors in form.errors.values %}
-                    {% for error in field_errors %}
-                        <p>{{ error }}</p>
+                {% if messages %}
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
                     {% endfor %}
-                {% endfor %}
+                {% else %}
+                    {% for field_errors in form.errors.values %}
+                        {% for error in field_errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    {% endfor %}
+                {% endif %}
                 <button type="button" class="close" data-dismiss="alert" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>

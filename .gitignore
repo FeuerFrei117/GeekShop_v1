@@ -7,3 +7,6 @@ geekshop/mainapp/migrations/
 
 geekshop/authapp/migrations/
 !geekshop/authapp/migrations/__init__.py
+
+geekshop/baskets/migrations/
+!geekshop/baskets/migrations/__init__.py
