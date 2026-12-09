@@ -52,6 +52,7 @@ def profile(request):
         if form.is_valid():
             form.save()
             messages.success(request, 'Данные успешно обновлены')
+            return HttpResponseRedirect(reverse('authapp:profile'))
     else:
         form = UserProfileForm(instance=request.user)
     context = {
