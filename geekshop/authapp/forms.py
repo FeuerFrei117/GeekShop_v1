@@ -3,7 +3,7 @@ from django.core.exceptions import ValidationError
 from django import forms
 
 from authapp.models import User
-from authapp.validator import validate_name
+from authapp.validator import validate_name, validate_first_name_length, validate_last_name_length
 
 
 class UserLoginForm(AuthenticationForm):
@@ -28,6 +28,9 @@ class UserLoginForm(AuthenticationForm):
 
 
 class UserRegisterForm(UserCreationForm):
+    first_name = forms.CharField(widget=forms.TextInput(), validators=[validate_first_name_length])
+    last_name = forms.CharField(widget=forms.TextInput(), validators=[validate_last_name_length])
+
     class Meta:
         model = User
         fields = ('username', 'email', 'first_name', 'last_name', 'password1', 'password2')
@@ -45,6 +48,9 @@ class UserRegisterForm(UserCreationForm):
 
 
 class UserProfileForm(UserChangeForm):
+    first_name = forms.CharField(widget=forms.TextInput(), validators=[validate_first_name_length])
+    last_name = forms.CharField(widget=forms.TextInput(), validators=[validate_last_name_length])
+
     image = forms.ImageField(widget=forms.FileInput(), required=False)
     age = forms.IntegerField(widget=forms.NumberInput())
 

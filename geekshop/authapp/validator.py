@@ -13,3 +13,19 @@ def validate_name(value):
             _(f'Имя не может содержать цифры'),
             params={'value': value},
         )
+
+
+def validate_first_name_length(value):
+    if len(value) < 6:
+        raise ValidationError(
+            _(f'Длина поля "Фамилии" не должно быть меньше 6 символов'),
+            params={'value': value}
+        )
+
+
+def validate_last_name_length(value):
+    if len(value) < 6:
+        raise ValidationError(
+            _(f'Длина поля "Именя пользователя" не должно быть меньше 6 символов'),
+            params={'value': value}
+        )
